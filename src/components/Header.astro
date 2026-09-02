@@ -1,0 +1,18 @@
+---
+const { active = '' } = Astro.props;
+const links = [
+  ['About', '/#about'],
+  ['Publications', '/#publications'],
+  ['Experience', '/#experience'],
+  ['CV', '/shuyuan_cv.pdf'],
+  ['Go outside', '/go-outside'],
+];
+---
+
+<header class="site-header">
+  <nav aria-label="Primary navigation">
+    {links.map(([label, href]) => (
+      <a class:list={{ active: active === label }} href={href}>{label}</a>
+    ))}
+  </nav>
+</header>

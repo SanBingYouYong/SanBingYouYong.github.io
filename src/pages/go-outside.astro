@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import bird8095 from '../assets/birds/8095.png';
+import bird8130 from '../assets/birds/8130.png';
+import bird8147 from '../assets/birds/8147.png';
+import bird9660 from '../assets/birds/9660.png';
+
+const title = 'Go Outside — Shuyuan Zhang';
+const description = 'Bird-watching photographs and field notes by Shuyuan Zhang.';
+const photos: Array<{ src: ImageMetadata; alt: string; fullSrc: string }> = [
+  { src: bird9660, alt: 'Bird photograph 9660', fullSrc: '/birds/9660.png' },
+  { src: bird8130, alt: 'Bird photograph 8130', fullSrc: '/birds/8130.png' },
+  { src: bird8147, alt: 'Bird photograph 8147', fullSrc: '/birds/8147.png' },
+  { src: bird8095, alt: 'Bird photograph 8095', fullSrc: '/birds/8095.png' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <div class="page-shell outside-page">
+    <Header active="Go outside" />
+    <main class="gallery-main">
+      <header class="gallery-intro">
+        <div>
+          <h1>Go outside.</h1>
+        </div>
+        <p>Bird photographs from walks and field trips.</p>
+      </header>
+
+      <div class="gallery-grid" aria-label="Bird photography gallery">
+        {photos.map(({ src, alt, fullSrc }) => (
+          <figure>
+            <button class="gallery-card" type="button" data-photo={fullSrc} data-alt={alt} aria-label={`Open ${alt} at full size`}>
+              <Image src={src} alt={alt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 540px" quality={86} />
+            </button>
+          </figure>
+        ))}
+      </div>
+    </main>
+
+    <dialog class="photo-lightbox" aria-label="Full-size bird photograph">
+      <div class="lightbox-window">
+        <header class="lightbox-bar">
+          <span>Full-resolution photograph</span>
+          <button class="lightbox-close" type="button" aria-label="Close full-size photograph">×</button>
+        </header>
+        <div class="lightbox-canvas">
+          <img src="" alt="" />
+        </div>
+        <div class="lightbox-meta">
+          <span class="lightbox-caption"></span>
+          <span>Esc to close</span>
+        </div>
+      </div>
+    </dialog>
+
+    <footer><p>© {new Date().getFullYear()} Shuyuan Zhang</p></footer>
+  </div>
+
+  <script>
+    const lightbox = document.querySelector<HTMLDialogElement>('.photo-lightbox');
+    const lightboxImage = lightbox?.querySelector<HTMLImageElement>('img');
+    const lightboxCaption = lightbox?.querySelector<HTMLElement>('.lightbox-caption');
+    const closeButton = lightbox?.querySelector<HTMLButtonElement>('.lightbox-close');
+
+    document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!lightbox || !lightboxImage) return;
+        lightboxImage.src = button.dataset.photo ?? '';
+        lightboxImage.alt = button.dataset.alt ?? 'Full-size bird photograph';
+        if (lightboxCaption) lightboxCaption.textContent = lightboxImage.alt;
+        lightbox.showModal();
+        document.body.classList.add('lightbox-open');
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox?.close();
+      document.body.classList.remove('lightbox-open');
+    };
+
+    closeButton?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightbox?.addEventListener('close', () => document.body.classList.remove('lightbox-open'));
+  </script>
+</BaseLayout>
