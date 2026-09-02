@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = 'Shuyuan Zhang — Agentic 3D Researcher',
+  title = 'Shuyuan Zhang',
   description = 'Research in agentic 3D modelling, perception, generation, editing, and embodied intelligence.',
 } = Astro.props;
 
@@ -26,6 +26,7 @@ const {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
   </head>
   <body>

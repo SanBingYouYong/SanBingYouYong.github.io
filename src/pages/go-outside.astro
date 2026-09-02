@@ -7,15 +7,36 @@ import bird8095 from '../assets/birds/8095.png';
 import bird8130 from '../assets/birds/8130.png';
 import bird8147 from '../assets/birds/8147.png';
 import bird9660 from '../assets/birds/9660.png';
+import detectedHighlights from '../data/birdHighlights.json';
+import manualHighlights from '../data/birdHighlights.manual.json';
 
-const title = 'Go Outside — Shuyuan Zhang';
+const title = 'Birds — Shuyuan Zhang';
 const description = 'Bird-watching photographs and field notes by Shuyuan Zhang.';
-const photos: Array<{ src: ImageMetadata; alt: string; fullSrc: string }> = [
-  { src: bird9660, alt: 'Bird photograph 9660', fullSrc: '/birds/9660.png' },
-  { src: bird8130, alt: 'Bird photograph 8130', fullSrc: '/birds/8130.png' },
-  { src: bird8147, alt: 'Bird photograph 8147', fullSrc: '/birds/8147.png' },
-  { src: bird8095, alt: 'Bird photograph 8095', fullSrc: '/birds/8095.png' },
+type Highlight = { x: number; y: number; width: number; height: number };
+const highlights = {
+  ...(detectedHighlights as Record<string, Highlight>),
+  ...(manualHighlights as Record<string, Highlight>),
+};
+const photos: Array<{ filename: string; src: ImageMetadata; alt: string }> = [
+  { filename: '9660.png', src: bird9660, alt: 'Bird photograph 9660' },
+  { filename: '8130.png', src: bird8130, alt: 'Bird photograph 8130' },
+  { filename: '8147.png', src: bird8147, alt: 'Bird photograph 8147' },
+  { filename: '8095.png', src: bird8095, alt: 'Bird photograph 8095' },
 ];
+
+const fullImage: Highlight = { x: 0, y: 0, width: 1, height: 1 };
+const previewScale = 0.88;
+const galleryStyle = (src: ImageMetadata, highlight: Highlight) => [
+  `--crop-x:${highlight.x}`,
+  `--crop-y:${highlight.y}`,
+  `--crop-w:${highlight.width}`,
+  `--crop-h:${highlight.height}`,
+  `--crop-ratio:${(src.width * highlight.width) / (src.height * highlight.height)}`,
+  `--full-ratio:${src.width / src.height}`,
+  `--peek-left:${(0.5 - ((highlight.x + highlight.width / 2) * previewScale / highlight.width)) * 100}%`,
+  `--peek-top:${(0.5 - ((highlight.y + highlight.height / 2) * previewScale / highlight.height)) * 100}%`,
+  `--peek-width:${previewScale / highlight.width * 100}%`,
+].join(';');
 ---
 
 <BaseLayout {title} {description}>
@@ -24,67 +45,54 @@ const photos: Array<{ src: ImageMetadata; alt: string; fullSrc: string }> = [
     <main class="gallery-main">
       <header class="gallery-intro">
         <div>
-          <h1>Go outside.</h1>
+          <h1>Birds.</h1>
         </div>
-        <p>Bird photographs from walks and field trips.</p>
+        <p>The geese in Hyde Park started this.</p>
       </header>
 
       <div class="gallery-grid" aria-label="Bird photography gallery">
-        {photos.map(({ src, alt, fullSrc }) => (
-          <figure>
-            <button class="gallery-card" type="button" data-photo={fullSrc} data-alt={alt} aria-label={`Open ${alt} at full size`}>
-              <Image src={src} alt={alt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 540px" quality={86} />
-            </button>
-          </figure>
-        ))}
+        {photos.map(({ filename, src, alt }) => {
+          const highlight = highlights[filename] ?? fullImage;
+          return (
+            <figure class="gallery-item" style={galleryStyle(src, highlight)}>
+              <button class="gallery-card" type="button" aria-label={`Expand ${alt}`} aria-expanded="false">
+                <span class="gallery-frame">
+                  <Image src={src} alt={alt} widths={[720, 1200, 1800, 2400]} sizes="(max-width: 620px) 220vw, (max-width: 900px) 120vw, 1200px" quality={88} />
+                </span>
+              </button>
+            </figure>
+          );
+        })}
       </div>
     </main>
-
-    <dialog class="photo-lightbox" aria-label="Full-size bird photograph">
-      <div class="lightbox-window">
-        <header class="lightbox-bar">
-          <span>Full-resolution photograph</span>
-          <button class="lightbox-close" type="button" aria-label="Close full-size photograph">×</button>
-        </header>
-        <div class="lightbox-canvas">
-          <img src="" alt="" />
-        </div>
-        <div class="lightbox-meta">
-          <span class="lightbox-caption"></span>
-          <span>Esc to close</span>
-        </div>
-      </div>
-    </dialog>
 
     <footer><p>© {new Date().getFullYear()} Shuyuan Zhang</p></footer>
   </div>
 
   <script>
-    const lightbox = document.querySelector<HTMLDialogElement>('.photo-lightbox');
-    const lightboxImage = lightbox?.querySelector<HTMLImageElement>('img');
-    const lightboxCaption = lightbox?.querySelector<HTMLElement>('.lightbox-caption');
-    const closeButton = lightbox?.querySelector<HTMLButtonElement>('.lightbox-close');
-
-    document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((button) => {
+    document.querySelectorAll<HTMLButtonElement>('.gallery-card').forEach((button) => {
       button.addEventListener('click', () => {
-        if (!lightbox || !lightboxImage) return;
-        lightboxImage.src = button.dataset.photo ?? '';
-        lightboxImage.alt = button.dataset.alt ?? 'Full-size bird photograph';
-        if (lightboxCaption) lightboxCaption.textContent = lightboxImage.alt;
-        lightbox.showModal();
-        document.body.classList.add('lightbox-open');
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll<HTMLButtonElement>('.gallery-card[aria-expanded="true"]').forEach((openButton) => {
+          openButton.setAttribute('aria-expanded', 'false');
+          openButton.closest('.gallery-item')?.classList.remove('is-expanded');
+        });
+
+        if (expanded) return;
+        button.setAttribute('aria-expanded', 'true');
+        const item = button.closest<HTMLElement>('.gallery-item');
+        item?.classList.add('is-expanded');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        requestAnimationFrame(() => item?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' }));
       });
     });
 
-    const closeLightbox = () => {
-      lightbox?.close();
-      document.body.classList.remove('lightbox-open');
-    };
-
-    closeButton?.addEventListener('click', closeLightbox);
-    lightbox?.addEventListener('click', (event) => {
-      if (event.target === lightbox) closeLightbox();
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll<HTMLButtonElement>('.gallery-card[aria-expanded="true"]').forEach((button) => {
+        button.setAttribute('aria-expanded', 'false');
+        button.closest('.gallery-item')?.classList.remove('is-expanded');
+      });
     });
-    lightbox?.addEventListener('close', () => document.body.classList.remove('lightbox-open'));
   </script>
 </BaseLayout>

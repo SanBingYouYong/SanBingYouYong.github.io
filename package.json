@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "detect:bird-highlights": "node scripts/detect-bird-highlights.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "astro": "^5.13.5",
     "typescript": "^5.9.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
   }
 }

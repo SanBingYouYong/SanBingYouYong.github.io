@@ -15,7 +15,7 @@ Static academic portfolio built with Astro. This repository was migrated from th
 ## Current site
 
 - `/` — About, selected publication highlights, and experience.
-- `/go-outside/` — Responsive bird-photography grid. Clicking a photograph opens its full-resolution original in a modal viewer.
+- `/go-outside/` — Responsive bird-photography grid. Each card starts at its detected color-highlight rectangle, subtly zooms out on hover/focus, and expands across the gallery to reveal the full photograph when clicked or tapped.
 - `/shapecraft/` — Standalone ShapeCraft project page copied from the previous website.
 - `/shuyuan_cv.pdf` — Current CV.
 
@@ -26,7 +26,7 @@ The homepage contains the current portrait, education, contact links, Google Sch
 - Astro 5 with static output
 - TypeScript
 - Plain HTML and CSS
-- Small amounts of browser-native JavaScript for interactions such as the gallery dialog
+- Small amounts of browser-native JavaScript for interactions such as touch-friendly gallery expansion
 - Astro image processing for responsive thumbnails
 - npm and `package-lock.json`
 
@@ -65,12 +65,14 @@ The generated files should be served over HTTP; opening `dist/index.html` direct
 ## Relevant files
 
 - `src/pages/index.astro` — Homepage content and structure
-- `src/pages/go-outside.astro` — Bird gallery and modal-viewer behavior
+- `src/pages/go-outside.astro` — Bird gallery structure and expansion behavior
+- `src/data/birdHighlights.json` — Automatically detected normalized highlight rectangles
+- `src/data/birdHighlights.manual.json` — Optional manual rectangle overrides
+- `scripts/detect-bird-highlights.mjs` — Image-processing utility for regenerating highlight metadata
 - `src/components/Header.astro` — Navigation
 - `src/layouts/BaseLayout.astro` — Shared document shell and metadata
 - `src/styles/global.css` — Site-wide visual system and responsive styling
 - `src/assets/` — Images processed by Astro for page thumbnails
-- `public/birds/` — Full-resolution bird photographs opened by the gallery
 - `public/shapecraft/` — Self-contained ShapeCraft project page and assets
 - `public/260901pfp.png` — Portrait served by the site
 - `public/shuyuan_cv.pdf` — CV served by the site
@@ -97,7 +99,7 @@ The preferred repository name is `SanBingYouYong.github.io`, producing:
 https://sanbingyouyong.github.io/
 ```
 
-Using the special username repository keeps the site at the domain root and works naturally with the current root-relative URLs such as `/go-outside/`, `/birds/`, and `/shapecraft/`.
+Using the special username repository keeps the site at the domain root and works naturally with the current root-relative URLs such as `/go-outside/` and `/shapecraft/`.
 
 Deployment is configured for the `SanBingYouYong.github.io` username repository:
 
