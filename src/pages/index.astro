@@ -7,7 +7,7 @@ import shapecraftCover from '../assets/shapecraft/teaser.png';
 const shapecraftAuthors = [
   { name: 'Shuyuan Zhang*', href: '/' },
   { name: 'Chenhan Jiang*', href: 'https://jiangchenhan.github.io/' },
-  { name: 'Zuoou Li', href: 'https://leo9344.github.io/' },
+  { name: 'Zuoou Li', href: null },
   { name: 'Jiankang Deng', href: 'https://jiankangdeng.github.io/' },
 ];
 ---
@@ -64,7 +64,7 @@ const shapecraftAuthors = [
             <p class="authors">
               {shapecraftAuthors.map((author, index) => (
                 <>
-                  <a href={author.href} class:list={{ 'primary-author': index === 0 }}>{author.name}</a>{index < shapecraftAuthors.length - 1 ? (index === shapecraftAuthors.length - 2 ? ', and ' : ', ') : ''}
+                  {author.href ? <a href={author.href} class:list={{ 'primary-author': index === 0 }}>{author.name}</a> : author.name}{index < shapecraftAuthors.length - 1 ? (index === shapecraftAuthors.length - 2 ? ', and ' : ', ') : ''}
                 </>
               ))}
             </p>

@@ -89,7 +89,7 @@ h2 { font-size: clamp(24px, 2.6vw, 29px); line-height: 1.1; }
 .email-contact { position: relative; display: inline-flex; width: auto !important; height: auto !important; background: none !important; }
 .email-tip {
   position: absolute;
-  bottom: calc(100% + 10px);
+  top: calc(100% + 10px);
   left: 0;
   z-index: 30;
   width: min(390px, calc(100vw - 40px));
@@ -102,10 +102,10 @@ h2 { font-size: clamp(24px, 2.6vw, 29px); line-height: 1.1; }
   line-height: 1.45;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(4px);
+  transform: translateY(-4px);
   transition: opacity .16s ease, transform .16s ease;
 }
-.email-tip::after { position: absolute; top: 100%; left: 18px; content: ''; border: 5px solid transparent; border-top-color: var(--blue-dark); }
+.email-tip::after { position: absolute; bottom: 100%; left: 18px; content: ''; border: 5px solid transparent; border-bottom-color: var(--blue-dark); }
 .email-contact:hover .email-tip,
 .email-contact:focus-within .email-tip { opacity: 1; transform: translateY(0); }
 .icon-links { display: flex; align-items: center; gap: 9px; padding-left: 13px; border-left: 1px solid var(--line); }
