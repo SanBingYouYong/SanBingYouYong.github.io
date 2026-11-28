@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Semantic Proxy</title>
+  <g transform="translate(3.90 2.59) scale(0.8780)">
+  <path d="M32.00 20.06 L61.10 36.86 L32.00 53.66 L2.90 36.86 Z" fill="#f3a684" stroke="#f3a684" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M2.90 50.30 L32.00 67.10 L32.00 53.66 L2.90 36.86 Z" fill="#ef8354" stroke="#ef8354" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M61.10 50.30 L32.00 67.10 L32.00 53.66 L61.10 36.86 Z" fill="#ba6642" stroke="#ba6642" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M32.00 -0.10 L61.10 16.70 L47.28 24.68 L18.18 7.88 Z" fill="#98e1d7" stroke="#98e1d7" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M18.18 28.04 L47.28 44.84 L47.28 24.68 L18.18 7.88 Z" fill="#70d6c7" stroke="#70d6c7" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M61.10 36.86 L47.28 44.84 L47.28 24.68 L61.10 16.70 Z" fill="#57a79b" stroke="#57a79b" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M18.18 7.88 L47.28 24.68 L32.00 33.50 L2.90 16.70 Z" fill="#f6d280" stroke="#f6d280" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M2.90 36.86 L32.00 53.66 L32.00 33.50 L2.90 16.70 Z" fill="#f2c14e" stroke="#f2c14e" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M47.28 44.84 L32.00 53.66 L32.00 33.50 L47.28 24.68 Z" fill="#bd973d" stroke="#bd973d" stroke-width="0.4" stroke-linejoin="round"/>
+  </g>
+</svg>

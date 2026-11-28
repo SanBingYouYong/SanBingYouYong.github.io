@@ -146,6 +146,7 @@ h2 { font-size: clamp(24px, 2.6vw, 29px); line-height: 1.1; }
   transition: border-color .2s ease, transform .2s ease;
 }
 .publication-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.publication-card + .publication-card { margin-top: 14px; }
 .publication-card::before {
   position: absolute;
   right: -22px;
@@ -166,7 +167,7 @@ h2 { font-size: clamp(24px, 2.6vw, 29px); line-height: 1.1; }
 .authors a { position: relative; z-index: 2; }
 .authors a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .authors .primary-author { color: var(--ink); font-weight: 700; }
-.publication-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.publication-cover { display: block; width: 100%; height: auto; max-height: 236px; object-fit: contain; }  /* whole cover: as wide as the column, then no taller than 236 px */
 .venue { margin: 0 0 6px; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 .publication-card h3, .experience-row h3 { margin: 0; color: var(--blue-dark); line-height: 1.3; }
 .publication-card h3 { font-size: clamp(17px, 1.8vw, 21px); }

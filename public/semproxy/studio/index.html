@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#edf1f3" />
+    <title>ProxyStudio viewer</title>
+    <link rel="stylesheet" href="viewer/app.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="viewer/data/index.js"></script>
+    <script src="viewer/app.js"></script>
+    <script>
+    (function () {
+      var tries = 0, opened = false, timer = setInterval(function () {
+        if (++tries > 200) { clearInterval(timer); return; }
+        if (!opened) {
+          var titles = document.querySelectorAll(".session-list .session-main .session-title");
+          for (var i = 0; i < titles.length; i++) {
+            if (titles[i].textContent === "Tractor \u00b7 GPT-6 Astra") { titles[i].closest(".session-main").click(); opened = true; break; }
+          }
+          return;
+        }
+        var toggles = document.querySelectorAll("button.toggle");
+        for (var j = 0; j < toggles.length; j++) {
+          var t = toggles[j];
+          if (t.textContent.trim() === "Labels" && !t.disabled) {
+            if (t.getAttribute("aria-pressed") === "true") t.click();
+            clearInterval(timer);
+            return;
+          }
+        }
+      }, 150);
+    })();
+  </script>
+</body>
+</html>

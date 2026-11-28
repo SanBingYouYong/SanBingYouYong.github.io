@@ -16,10 +16,11 @@ Static academic portfolio built with Astro. This repository was migrated from th
 
 - `/` — About, selected publication highlights, and experience.
 - `/go-outside/` — Responsive bird-photography grid. Each card starts at its detected color-highlight rectangle, subtly zooms out on hover/focus, and expands across the gallery to reveal the full photograph when clicked or tapped.
+- `/semproxy/` — Standalone SemProxy project page: intro video, abstract, figures, and a static ProxyStudio viewer with recorded sessions.
 - `/shapecraft/` — Standalone ShapeCraft project page copied from the previous website.
 - `/shuyuan_cv.pdf` — Current CV.
 
-The homepage contains the current portrait, education, contact links, Google Scholar and GitHub icons, ShapeCraft publication card, and experience entries. The reviewing-service entry currently lists SIGGRAPH Asia 2026 and IEEE TVCG.
+The homepage contains the current portrait, education, contact links, Google Scholar and GitHub icons, SemProxy and ShapeCraft publication cards, and experience entries. The reviewing-service entry currently lists SIGGRAPH Asia 2026 and IEEE TVCG.
 
 ## Stack
 
@@ -73,6 +74,8 @@ The generated files should be served over HTTP; opening `dist/index.html` direct
 - `src/layouts/BaseLayout.astro` — Shared document shell and metadata
 - `src/styles/global.css` — Site-wide visual system and responsive styling
 - `src/assets/` — Images processed by Astro for page thumbnails
+- `public/semproxy/` — Self-contained SemProxy project page and assets (about 76 MB: the intro video, figures, and the static studio's session data). Generated, not edited by hand: it is written by `scripts/project_page/export_site.py` in the paper's working repository.
+- `src/assets/semproxy/teaser.png` — SemProxy card cover (the paper's teaser figure)
 - `public/shapecraft/` — Self-contained ShapeCraft project page and assets
 - `public/260901pfp.png` — Portrait served by the site
 - `public/shuyuan_cv.pdf` — CV served by the site
