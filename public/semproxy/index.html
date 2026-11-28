@@ -4,16 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SemProxy: Semantic 3D Proxies for Controllable Agentic 3D Modeling</title>
-  <meta name="description" content="SemProxy adds semantic 3D proxies, labeled 3D bounding boxes, to the text and images users give coding agents, for controllable agentic 3D modeling.">
+  <meta name="description" content="Semantic 3D proxies (labeled 3D bounding boxes) give coding agents precise spatial control over 3D modeling. Paper, video and an interactive studio.">
   <meta name="author" content="Shuyuan Zhang, Changjian Li">
+  <meta name="robots" content="index, follow">
   <base href="/semproxy/">  <!-- relative links still work at /semproxy without the slash -->
   <link rel="canonical" href="https://sanbingyouyong.github.io/semproxy/">
+
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shuyuan Zhang">
   <meta property="og:title" content="SemProxy: Semantic 3D Proxies for Controllable Agentic 3D Modeling">
-  <meta property="og:description" content="SemProxy adds semantic 3D proxies, labeled 3D bounding boxes, to the text and images users give coding agents, for controllable agentic 3D modeling.">
+  <meta property="og:description" content="Semantic 3D proxies (labeled 3D bounding boxes) give coding agents precise spatial control over 3D modeling. Paper, video and an interactive studio.">
   <meta property="og:url" content="https://sanbingyouyong.github.io/semproxy/">
-  <meta property="og:image" content="https://sanbingyouyong.github.io/semproxy/img/method.jpg">
+  <meta property="og:image" content="https://sanbingyouyong.github.io/semproxy/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SemProxy teaser: text and reference images plus a semantic 3D proxy of labeled boxes for a tractor and an office scene, and the models four coding agents built from them">
+  <meta property="article:published_time" content="2026-11-25">
+  <meta property="article:author" content="https://sanbingyouyong.github.io/">
+  <meta property="article:author" content="https://enigma-li.github.io/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@RayZhangSBYY">
+  <meta name="twitter:title" content="SemProxy: Semantic 3D Proxies for Controllable Agentic 3D Modeling">
+  <meta name="twitter:description" content="Semantic 3D proxies (labeled 3D bounding boxes) give coding agents precise spatial control over 3D modeling. Paper, video and an interactive studio.">
+  <meta name="twitter:image" content="https://sanbingyouyong.github.io/semproxy/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="SemProxy teaser: text and reference images plus a semantic 3D proxy of labeled boxes for a tractor and an office scene, and the models four coding agents built from them">
+
+  <!-- Google Scholar: the same paper as https://arxiv.org/abs/2611.34414 -->
+  <meta name="citation_title" content="SemProxy: Semantic 3D Proxies for Controllable Agentic 3D Modeling">
+  <meta name="citation_author" content="Zhang, Shuyuan">
+  <meta name="citation_author" content="Li, Changjian">
+  <meta name="citation_publication_date" content="2026/11/25">
+  <meta name="citation_arxiv_id" content="2611.34414">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.34414">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "SemProxy: Semantic 3D Proxies for Controllable Agentic 3D Modeling",
+  "name": "SemProxy: Semantic 3D Proxies for Controllable Agentic 3D Modeling",
+  "description": "Semantic 3D proxies (labeled 3D bounding boxes) give coding agents precise spatial control over 3D modeling. Paper, video and an interactive studio.",
+  "url": "https://sanbingyouyong.github.io/semproxy/",
+  "image": "https://sanbingyouyong.github.io/semproxy/img/og-image.jpg",
+  "datePublished": "2026-11-25",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shuyuan Zhang",
+      "url": "https://sanbingyouyong.github.io/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "The University of Edinburgh"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Changjian Li",
+      "url": "https://enigma-li.github.io/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "The University of Edinburgh"
+      }
+    }
+  ],
+  "sameAs": [
+    "https://arxiv.org/abs/2611.34414"
+  ],
+  "codeRepository": "https://github.com/SanBingYouYong/semproxy",
+  "keywords": [
+    "SemProxy",
+    "semantic 3D proxy",
+    "agentic 3D modeling",
+    "coding agents",
+    "3D bounding boxes",
+    "controllable 3D modeling",
+    "ProxyStudio"
+  ]
+}
+  </script>
   <meta name="theme-color" content="#fbfdff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +190,7 @@
 
   <section class="panel" id="video" aria-label="Video">
     <figure class="video">
-      <video id="intro-video" autoplay muted loop playsinline controls preload="auto" poster="img/intro-poster.jpg" width="1920" height="1080">
+      <video id="intro-video" aria-label="SemProxy intro video" autoplay muted loop playsinline controls preload="auto" poster="img/intro-poster.jpg" width="1920" height="1080">
         <source src="video/intro.mp4" type="video/mp4">
         <a href="video/intro.mp4">Download the intro video (MP4)</a>
       </video>
