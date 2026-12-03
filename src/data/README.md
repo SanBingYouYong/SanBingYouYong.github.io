@@ -15,4 +15,8 @@ All rectangles use normalized image coordinates from `0` to `1`:
 }
 ```
 
-`x` and `y` are the top-left corner. Add an entry with the same filename to `birdHighlights.manual.json` to override an automatic result. This manual file is never changed by the detector.
+`x` and `y` are the top-left corner. Add an entry with the same filename to `birdHighlights.manual.json` to override an automatic result. This manual file is never changed by the detector, and the detector skips every photo listed in it.
+
+Photos without a baked-in color highlight (for example the `P10*.jpg` camera files) have nothing to detect. List each one in `birdHighlights.manual.json` with the full frame `{ "x": 0, "y": 0, "width": 1, "height": 1 }` so the detector skips it and the card shows the whole photo, with no zoom-out on hover. Any other rectangle there crops the card to it.
+
+To add a photo to the page, put it in `src/assets/birds/` and add its filename and alt text to the `photos` list in `src/pages/go-outside.astro`; that list sets the gallery order.

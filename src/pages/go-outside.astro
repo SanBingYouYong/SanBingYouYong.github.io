@@ -3,10 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import bird8095 from '../assets/birds/8095.png';
-import bird8130 from '../assets/birds/8130.png';
-import bird8147 from '../assets/birds/8147.png';
-import bird9660 from '../assets/birds/9660.png';
 import detectedHighlights from '../data/birdHighlights.json';
 import manualHighlights from '../data/birdHighlights.manual.json';
 
@@ -17,26 +13,50 @@ const highlights = {
   ...(detectedHighlights as Record<string, Highlight>),
   ...(manualHighlights as Record<string, Highlight>),
 };
-const photos: Array<{ filename: string; src: ImageMetadata; alt: string }> = [
-  { filename: '9660.png', src: bird9660, alt: 'Bird photograph 9660' },
-  { filename: '8130.png', src: bird8130, alt: 'Bird photograph 8130' },
-  { filename: '8147.png', src: bird8147, alt: 'Bird photograph 8147' },
-  { filename: '8095.png', src: bird8095, alt: 'Bird photograph 8095' },
-];
+
+const birdImages = import.meta.glob<ImageMetadata>('../assets/birds/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  import: 'default',
+});
+const birdImage = (filename: string) => {
+  const src = birdImages[`../assets/birds/${filename}`];
+  if (!src) throw new Error(`Missing bird photo src/assets/birds/${filename}`);
+  return src;
+};
+
+// Gallery order. Photos with a baked-in colour highlight get their crop from
+// birdHighlights.json; plain photos are listed full-frame in birdHighlights.manual.json.
+const photos = [
+  { filename: '9660.png', alt: 'Bird photograph 9660' },
+  { filename: '8130.png', alt: 'Bird photograph 8130' },
+  { filename: '8147.png', alt: 'Bird photograph 8147' },
+  { filename: '8095.png', alt: 'Bird photograph 8095' },
+  { filename: 'P1020368.jpg', alt: 'A robin perched on a dark flax stalk' },
+  { filename: 'P1030284.jpg', alt: 'A magpie sitting on a lichen-covered branch against blue sky' },
+  { filename: 'P1030262.jpg', alt: 'A male blackbird with an orange bill among bare branches' },
+  { filename: 'P1030148.jpg', alt: 'A treecreeper clinging to rough tree bark' },
+  { filename: 'P1030187.jpg', alt: 'A blue tit hanging from a bare twig against blue sky' },
+  { filename: 'P1030254.jpg', alt: 'A pigeon standing on a mossy stone wall under bare branches' },
+].map((photo) => ({ ...photo, src: birdImage(photo.filename) }));
 
 const fullImage: Highlight = { x: 0, y: 0, width: 1, height: 1 };
-const previewScale = 0.88;
-const galleryStyle = (src: ImageMetadata, highlight: Highlight) => [
-  `--crop-x:${highlight.x}`,
-  `--crop-y:${highlight.y}`,
-  `--crop-w:${highlight.width}`,
-  `--crop-h:${highlight.height}`,
-  `--crop-ratio:${(src.width * highlight.width) / (src.height * highlight.height)}`,
-  `--full-ratio:${src.width / src.height}`,
-  `--peek-left:${(0.5 - ((highlight.x + highlight.width / 2) * previewScale / highlight.width)) * 100}%`,
-  `--peek-top:${(0.5 - ((highlight.y + highlight.height / 2) * previewScale / highlight.height)) * 100}%`,
-  `--peek-width:${previewScale / highlight.width * 100}%`,
-].join(';');
+const croppedPreviewScale = 0.88;
+const isUncropped = (highlight: Highlight) => highlight.width >= 1 && highlight.height >= 1;
+const galleryStyle = (src: ImageMetadata, highlight: Highlight) => {
+  // An uncropped card already shows the whole photo, so hovering doesn't zoom out.
+  const previewScale = isUncropped(highlight) ? 1 : croppedPreviewScale;
+  return [
+    `--crop-x:${highlight.x}`,
+    `--crop-y:${highlight.y}`,
+    `--crop-w:${highlight.width}`,
+    `--crop-h:${highlight.height}`,
+    `--crop-ratio:${(src.width * highlight.width) / (src.height * highlight.height)}`,
+    `--full-ratio:${src.width / src.height}`,
+    `--peek-left:${(0.5 - ((highlight.x + highlight.width / 2) * previewScale / highlight.width)) * 100}%`,
+    `--peek-top:${(0.5 - ((highlight.y + highlight.height / 2) * previewScale / highlight.height)) * 100}%`,
+    `--peek-width:${previewScale / highlight.width * 100}%`,
+  ].join(';');
+};
 ---
 
 <BaseLayout {title} {description}>

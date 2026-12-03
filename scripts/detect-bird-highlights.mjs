@@ -1,4 +1,4 @@
-import { readdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -6,6 +6,7 @@ import sharp from 'sharp';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const imageDirectory = path.join(root, 'src/assets/birds');
 const outputFile = path.join(root, 'src/data/birdHighlights.json');
+const manualFile = path.join(root, 'src/data/birdHighlights.manual.json');
 const supportedExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const analysisWidth = 800;
 
@@ -131,8 +132,15 @@ const filenames = (await readdir(imageDirectory))
   .filter((filename) => supportedExtensions.has(path.extname(filename).toLowerCase()))
   .sort();
 
+// Photos with a hand-picked crop have no baked-in highlight to detect.
+const manualHighlights = JSON.parse(await readFile(manualFile, 'utf8'));
+
 const highlights = {};
 for (const filename of filenames) {
+  if (filename in manualHighlights) {
+    console.log(`Kept manual crop for ${filename}`);
+    continue;
+  }
   try {
     highlights[filename] = await detectHighlight(filename);
     console.log(`Detected ${filename}`, highlights[filename]);

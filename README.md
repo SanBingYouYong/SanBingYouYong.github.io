@@ -15,7 +15,7 @@ Static academic portfolio built with Astro. This repository was migrated from th
 ## Current site
 
 - `/` — About, selected publication highlights, and experience.
-- `/go-outside/` — Responsive bird-photography grid. Each card starts at its detected color-highlight rectangle, subtly zooms out on hover/focus, and expands across the gallery to reveal the full photograph when clicked or tapped.
+- `/go-outside/` — Responsive bird-photography grid. Each card starts at its crop rectangle (detected from the baked-in color highlight; plain photos show uncropped), subtly zooms out on hover/focus, and expands across the gallery to reveal the full photograph when clicked or tapped.
 - `/semproxy/` — Standalone SemProxy project page: intro video, abstract, figures, and a static ProxyStudio viewer with recorded sessions.
 - `/shapecraft/` — Standalone ShapeCraft project page copied from the previous website.
 - `/shuyuan_cv.pdf` — Current CV.
